@@ -1,8 +1,8 @@
 {
   "jugadores": ["Innovatiionn", "Fiza", "Tombarri", "Benjvtk", "Jerry"],
   "juegos": [
-    {"nombre": "Ajedrez de 4", "puestos": {"Innovatiionn": 5, "Fiza": 4, "Tombarri": 3, "Benjvtk": 2, "Jerry": 1}},
-    {"nombre": "UNO (DS)", "puestos": {"Innovatiionn": 3}},
+    {"nombre": "Ajedrez de 4", "puestos": {}},
+    {"nombre": "UNO (DS)", "puestos": {}},
     {"nombre": "Póker Demo", "puestos": {}},
     {"nombre": "Another Door", "puestos": {}},
     {"nombre": "Buckshot Roulette", "puestos": {}},
