@@ -63,7 +63,7 @@
     {"nombre": "Bachillerato", "puestos": {}},
     {"nombre": "Mario Tenis (Wii)", "puestos": {}},
     {"nombre": "Slappyball", "puestos": {}},
-    {"nombre": "UNO (DS)", "puestos": {"Innovatiionn": 3}},
+    {"nombre": "UNO (DS)", "puestos": {}},
     {"nombre": "Minecraft PvP*", "puestos": {}}
   ]
 }
