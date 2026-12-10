@@ -45,6 +45,23 @@ label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--mu
 label select,label input{color:var(--fg);width:100%}
 #msg{color:var(--bad);min-height:1.5em}
 @media (max-width:480px){th,td{padding:10px 3px}th{letter-spacing:0}td.name{font-size:.9rem}}
+.cal{padding:10px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.calhead strong{font-family:var(--display);display:block}
+.calhead strong::first-letter{text-transform:uppercase}
+.box strong{display:block}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+.days span{font-size:.72rem;color:var(--muted)}
+.days button{padding:4px 0;min-height:46px;display:flex;flex-direction:column;align-items:center;line-height:1.2;border-color:transparent}
+.days button.today{border-color:var(--line);font-weight:600}
+.days button[aria-pressed="true"]{border-color:var(--accent);border-width:2px}
+.days b{font-size:.7rem;min-width:18px;border-radius:9px;padding:0 5px;background:var(--accent);color:var(--on-accent)}
+.days b.plan{background:none;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.box,details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+summary::first-letter,.box strong::first-letter{text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:.85rem;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -56,11 +73,66 @@ label select,label input{color:var(--fg);width:100%}
 <tbody id="rank"></tbody></table></div>
 <p>Puntos por juego: 1º = 3, 2º = 2, 3º = 1, 4º y 5º = 0. A igual puntaje decide quién tiene más oros, luego platas y bronces.</p>
 </section>
+<section>
+<h2>Calendario</h2>
+<div class="panel cal"><div class="calhead"><button type="button" id="prev" aria-label="Mes anterior">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Mes siguiente">›</button></div><div id="days" class="days"></div></div>
+<div id="day"></div>
+</section>
+<section>
+<h2>Historial</h2>
+<div id="history"></div>
+</section>
 <section><h2>Juegos</h2><ul id="games"></ul></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const pad=n=>String(n).padStart(2,"0");
+const dayKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+const longDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+const calendario=(()=>{
+  const id=x=>document.getElementById(x);
+  const h=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+  let month=new Date(),selected=dayKey(new Date()),events=[],players=[];
+  const toggled=new Map();
+  month=new Date(month.getFullYear(),month.getMonth(),1);
+  const summary=list=>{
+    const pts=players.map(n=>[n,list.reduce((t,e)=>t+e.res.filter(r=>r[0]===n).reduce((a,r)=>a+Math.max(0,4-r[1]),0),0)]).sort((a,b)=>b[1]-a[1]);
+    return h("div",{className:"chips"},...pts.map(([n,p])=>h("span",{textContent:n+" +"+p})))};
+  const line=e=>h("div",{className:"res"},h("b",{textContent:e.name+": "}),e.res.length?e.res.map(([n,p])=>p+"º "+n).join(" · "):"Programado");
+  function drawMonth(){
+    id("month").textContent=month.toLocaleDateString("es-CL",{month:"long",year:"numeric"});
+    const y=month.getFullYear(),m=month.getMonth(),blank=(month.getDay()+6)%7,total=new Date(y,m+1,0).getDate();
+    const cells=["Lu","Ma","Mi","Ju","Vi","Sá","Do"].map(d=>h("span",{textContent:d}));
+    for(let i=0;i<blank;i++)cells.push(h("span"));
+    for(let d=1;d<=total;d++){
+      const k=dayKey(new Date(y,m,d)),list=events.filter(e=>e.date===k),done=list.filter(e=>e.res.length).length;
+      const b=h("button",{type:"button",className:k===dayKey(new Date())?"today":"",onclick:()=>{selected=k;drawMonth();drawDay()}},String(d));
+      b.setAttribute("aria-pressed",k===selected);
+      b.setAttribute("aria-label",longDate(k)+(list.length?", "+done+" jugados, "+(list.length-done)+" programados":""));
+      if(list.length)b.append(h("b",{className:done?"":"plan",textContent:done||list.length}));
+      cells.push(b)}
+    id("days").replaceChildren(...cells)}
+  function drawDay(){
+    const list=events.filter(e=>e.date===selected);
+    const box=h("div",{className:"box"},h("strong",{textContent:longDate(selected)}));
+    if(list.some(e=>e.res.length))box.append(summary(list));
+    box.append(...(list.length?list.map(line):[h("p",{textContent:"Sin eventos este día."})]));
+    id("day").replaceChildren(box)}
+  function drawHistory(){
+    const done=events.filter(e=>e.res.length);
+    const dates=[...new Set(done.map(e=>isDate(e.date)?e.date:""))].sort().reverse();
+    id("history").replaceChildren(...(dates.length?dates.map((k,i)=>{
+      const list=done.filter(e=>(isDate(e.date)?e.date:"")===k);
+      const d=h("details",{open:toggled.has(k)?toggled.get(k):i===0},h("summary",{textContent:(k?longDate(k):"Sin fecha")+" · "+list.length+(list.length===1?" juego":" juegos")}),summary(list),...list.map(line));
+      d.addEventListener("toggle",()=>toggled.set(k,d.open));
+      return d}):[h("p",{textContent:"Todavía no hay resultados anotados."})]))}
+  const move=n=>{month=new Date(month.getFullYear(),month.getMonth()+n,1);drawMonth()};
+  id("prev").onclick=()=>move(-1);id("next").onclick=()=>move(1);
+  return (list,jugadores)=>{events=list;players=jugadores;drawMonth();drawDay();drawHistory()};
+})();
+
 function render({jugadores,juegos}){
   const errores=[];
   const rows=jugadores.map(n=>({n,pts:0,m:[0,0,0]}));
@@ -72,7 +144,7 @@ function render({jugadores,juegos}){
       r.pts+=Math.max(0,4-p);if(p<=3)r.m[p-1]++;
     }
     const li=el("li");
-    li.append(el("strong",g.nombre),el("div",res.length?res.map(([n,p])=>p+"º "+n).join(" · "):"Pendiente","res"));
+    li.append(el("strong",g.nombre),el("div",(res.length?res.map(([n,p])=>p+"º "+n).join(" · "):isDate(g.fecha)?"Programado":"Pendiente")+(isDate(g.fecha)?" · "+longDate(g.fecha):""),"res"));
     return li});
   const cmp=(a,b)=>b.pts-a.pts||b.m[0]-a.m[0]||b.m[1]-a.m[1]||b.m[2]-a.m[2];
   rows.sort(cmp);
@@ -83,6 +155,7 @@ function render({jugadores,juegos}){
     tr.append(el("td",any?pos:"–","pos"+(any&&pos<=3?" p"+pos:"")),el("td",r.n,"name"),...r.m.map(v=>el("td",v)),el("td",r.pts,"pts"));
     return tr}));
   $("games").replaceChildren(...items);
+  calendario(juegos.map(g=>({name:g.nombre,date:g.fecha,res:Object.entries(g.puestos||{}).filter(([n,p])=>jugadores.includes(n)&&[1,2,3,4,5].includes(p)).sort((a,b)=>a[1]-b[1])})),jugadores);
   $("progress").textContent=juegos.filter(g=>Object.keys(g.puestos||{}).length).length+" de "+juegos.length+" juegos jugados";
   $("msg").textContent=errores.length?"Revisa estos datos en resultados.json (no se contaron): "+errores.join("; "):"";
 }
