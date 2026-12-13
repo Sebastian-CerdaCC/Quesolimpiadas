@@ -56,14 +56,14 @@
     {"nombre": "FIFA", "fecha": "", "puestos": {}},
     {"nombre": "Pummel Party", "fecha": "", "puestos": {}},
     {"nombre": "Tenis (PS3)", "fecha": "", "puestos": {}},
-    {"nombre": "Ajedrez de 4", "fecha": "2026-12-09", "puestos": {},
+    {"nombre": "Ajedrez de 4", "fecha": "2026-12-09", "puestos": {}},
     {"nombre": "Gang Beasts", "fecha": "", "puestos": {}},
     {"nombre": "Garfield Kart", "fecha": "", "puestos": {}},
     {"nombre": "Clone Hero", "fecha": "", "puestos": {}},
     {"nombre": "Bachillerato", "fecha": "", "puestos": {}},
     {"nombre": "Mario Tenis (Wii)", "fecha": "", "puestos": {}},
     {"nombre": "Slappyball", "fecha": "", "puestos": {}},
-    {"nombre": "UNO (DS)", "fecha": "2026-12-09", "puestos": {},
+    {"nombre": "UNO (DS)", "fecha": "2026-12-09", "puestos": {}},
     {"nombre": "Minecraft PvP*", "fecha": "", "puestos": {}}
   ]
 }
