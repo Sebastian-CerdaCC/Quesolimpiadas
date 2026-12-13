@@ -1,7 +1,7 @@
 {
   "jugadores": ["Innovatiionn", "Fiza", "Tombarri", "Benjvtk", "Jerry"],
   "juegos": [
-    {"nombre": "Mecha Came", "fecha": "", "puestos": {}},
+    {"nombre": "Mecha Came", "fecha": "", "puestos": {"Innovatiionn": 3, "Fiza": 5, "Tombarri": 2, "Benjvtk": 4, "Jerry": 1}},
     {"nombre": "Roblox", "fecha": "", "puestos": {}},
     {"nombre": "Mario Olimpiadas (Wii)", "fecha": "", "puestos": {}},
     {"nombre": "Volhume", "fecha": "", "puestos": {}},
