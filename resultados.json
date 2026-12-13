@@ -1,11 +1,11 @@
 {
   "jugadores": ["Innovatiionn", "Fiza", "Tombarri", "Benjvtk", "Jerry"],
   "juegos": [
-    {"nombre": "Mecha Came", "fecha": "", "puestos": {"Innovatiionn": 3, "Fiza": 5, "Tombarri": 2, "Benjvtk": 4, "Jerry": 1}},
+    {"nombre": "Mecha Came", "fecha": "2026-12-09", "puestos": {"Innovatiionn": 3, "Fiza": 5, "Tombarri": 2, "Benjvtk": 4, "Jerry": 1}},
     {"nombre": "Roblox", "fecha": "", "puestos": {}},
     {"nombre": "Mario Olimpiadas (Wii)", "fecha": "", "puestos": {}},
     {"nombre": "Volhume", "fecha": "", "puestos": {}},
-    {"nombre": "GeoGuessr", "fecha": "", "puestos": {"Innovatiionn": 1, "Fiza": 3, "Tombarri": 3, "Benjvtk": 5, "Jerry": 2}},
+    {"nombre": "GeoGuessr", "fecha": "2026-12-09", "puestos": {"Innovatiionn": 1, "Fiza": 3, "Tombarri": 3, "Benjvtk": 5, "Jerry": 2}},
     {"nombre": "BedWars", "fecha": "", "puestos": {}},
     {"nombre": "Supermercado Demo", "fecha": "", "puestos": {}},
     {"nombre": "Buckshot Roulette", "fecha": "", "puestos": {}},
@@ -18,7 +18,7 @@
     {"nombre": "PES 6", "fecha": "", "puestos": {}},
     {"nombre": "Rematch", "fecha": "", "puestos": {}},
     {"nombre": "STRAFTAT", "fecha": "", "puestos": {}},
-    {"nombre": "Move or Die", "fecha": "", "puestos": {}},
+    {"nombre": "Move or Die", "fecha": "2026-12-09", "puestos": {"Innovatiionn": 1, "Fiza": 5, "Tombarri": 2, "Benjvtk": 3, "Jerry": 3}},
     {"nombre": "MultiVersus 1v1", "fecha": "", "puestos": {}},
     {"nombre": "UNFIT", "fecha": "", "puestos": {}},
     {"nombre": "SkyWars", "fecha": "", "puestos": {}},
@@ -56,14 +56,14 @@
     {"nombre": "FIFA", "fecha": "", "puestos": {}},
     {"nombre": "Pummel Party", "fecha": "", "puestos": {}},
     {"nombre": "Tenis (PS3)", "fecha": "", "puestos": {}},
-    {"nombre": "Ajedrez de 4", "fecha": "2026-12-09", "puestos": {}},
+    {"nombre": "Ajedrez de 4", "fecha": "", "puestos": {}},
     {"nombre": "Gang Beasts", "fecha": "", "puestos": {}},
     {"nombre": "Garfield Kart", "fecha": "", "puestos": {}},
     {"nombre": "Clone Hero", "fecha": "", "puestos": {}},
     {"nombre": "Bachillerato", "fecha": "", "puestos": {}},
     {"nombre": "Mario Tenis (Wii)", "fecha": "", "puestos": {}},
     {"nombre": "Slappyball", "fecha": "", "puestos": {}},
-    {"nombre": "UNO (DS)", "fecha": "2026-12-09", "puestos": {}},
+    {"nombre": "UNO (DS)", "fecha": "", "puestos": {}},
     {"nombre": "Minecraft PvP*", "fecha": "", "puestos": {}}
   ]
 }
