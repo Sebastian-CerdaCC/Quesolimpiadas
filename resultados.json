@@ -5,7 +5,7 @@
     {"nombre": "Roblox", "fecha": "", "puestos": {}},
     {"nombre": "Mario Olimpiadas (Wii)", "fecha": "", "puestos": {}},
     {"nombre": "Volhume", "fecha": "", "puestos": {}},
-    {"nombre": "GeoGuessr", "fecha": "", "puestos": {}},
+    {"nombre": "GeoGuessr", "fecha": "", "puestos": {"Innovatiionn": 1, "Fiza": 3, "Tombarri": 3, "Benjvtk": 5, "Jerry": 2}},
     {"nombre": "BedWars", "fecha": "", "puestos": {}},
     {"nombre": "Supermercado Demo", "fecha": "", "puestos": {}},
     {"nombre": "Buckshot Roulette", "fecha": "", "puestos": {}},
